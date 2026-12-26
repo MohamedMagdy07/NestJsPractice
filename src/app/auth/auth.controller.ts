@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {Controller, Get, Post, Body, Patch, Param, Delete, HttpException, HttpStatus} from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import {LoginAuthDto} from "./dto/login-auth.dto.js";
 import {RegisterAuthDto} from "./dto/register-auth.dto.js";
@@ -10,6 +10,7 @@ export class AuthController {
 
   @Post('login')
   login(@Body() loginAuthDto: LoginAuthDto){
+    if(!loginAuthDto.email) throw new HttpException('Email must be registered',HttpStatus.NOT_FOUND)
     return this.authService.login(loginAuthDto)
   }
 

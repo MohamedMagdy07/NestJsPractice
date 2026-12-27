@@ -3,11 +3,16 @@ import { LoginAuthDto} from './dto/login-auth.dto.js';
 import { UpdateAuthDto } from './dto/update-auth.dto.js';
 import {RegisterAuthDto} from "./dto/register-auth.dto.js";
 import {CardsService} from "../cards/cards.service.js";
+import {User} from "./user.schema.js";
+import {Model} from "mongoose";
+import {InjectModel} from "@nestjs/mongoose";
+
 
 @Injectable()
 export class AuthService {
 
   constructor(  private readonly cardsService:CardsService,  // just add cardsService to apply what I've learned
+                @InjectModel(User.name) private readonly userModel:Model<User>,
   ) {
   }
 
